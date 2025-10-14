@@ -1,13 +1,17 @@
-import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
+// app/routes/home.tsx
 
-export function meta({}: Route.MetaArgs) {
+// A importação agora aponta para o novo tipo 'Route' corrigido
+import type { Route } from "./+types/home"; 
+import HouseDashboard from "../components/HouseDashboard"; // Importa o novo componente
+
+export function meta({}: Route['MetaArgs']) { 
   return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
+    { title: "SCDM - Painel de Controle" },
+    { name: "description", content: "Sistema de Controle e Detecção de Movimentos." },
   ];
 }
 
 export default function Home() {
-  return <Welcome />;
+  // A rota agora renderiza o painel de controle
+  return <HouseDashboard />;
 }
